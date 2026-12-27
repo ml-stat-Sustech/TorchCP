@@ -185,6 +185,16 @@ def test_wsc_normal_case():
     assert 0 <= result <= 1
 
 
+def test_wsc_selects_the_least_covered_group_regardless_of_class_ids():
+    # One feature value is always covered, the other is always missed.
+    labels = torch.arange(2).repeat_interleave(32)
+    features = labels.float().unsqueeze(1)
+    prediction_sets = torch.tensor([[True, False]]).repeat(64, 1)
+
+    assert WSC(features, prediction_sets, labels, M=1) == 0.0
+    assert WSC(features, prediction_sets.flip(1), 1 - labels, M=1) == 0.0
+
+
 def test_wsc_input_shapes():
     """Test error handling for different input shapes"""
     # Prepare data with incorrect shapes
