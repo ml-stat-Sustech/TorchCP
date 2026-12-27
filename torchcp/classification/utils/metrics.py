@@ -322,8 +322,9 @@ def WSC(features, prediction_sets, labels, delta=0.1, M=1000, test_fraction=0.75
                                                                                      test_size=test_fraction,
                                                                                      random_state=random_state)
     # Find adversarial parameters
-    wsc_star, v_star, a_star, b_star = calWSC(X_train, covered_train, y_train, delta=delta, M=M,
-                                              random_state=random_state, verbose=verbose)
+    wsc_star, v_star, a_star, b_star = calWSC(
+        X_train, y=y_train, covered=covered_train, delta=delta, M=M,
+        random_state=random_state, verbose=verbose)
     # Estimate coverage
     coverage = wsc_vab(X_test, y_test, covered_test, v_star, a_star, b_star)
     return coverage.item()
