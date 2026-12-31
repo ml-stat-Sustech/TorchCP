@@ -47,6 +47,12 @@ def test_coverage_rate_macro(setup_basic_data):
     assert 0 <= cvg <= 1
 
 
+def test_coverage_rate_macro_ignores_absent_classes():
+    prediction_sets = torch.ones(4, 3, dtype=torch.bool)
+    labels = torch.tensor([0, 0, 1, 1])
+    assert coverage_rate(prediction_sets, labels, coverage_type="macro", num_classes=3) == pytest.approx(1.0)
+
+
 def test_coverage_rate_errors(setup_basic_data):
     """Test error handling in coverage rate calculation"""
     prediction_sets, labels = setup_basic_data
