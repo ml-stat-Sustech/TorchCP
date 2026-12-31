@@ -61,7 +61,8 @@ def coverage_rate(prediction_sets, labels, coverage_type="default", num_classes=
         valid_classes = class_counts > 0
         class_coverage[valid_classes] = class_covered[valid_classes].float() / class_counts[valid_classes].float()
 
-        cvg = class_coverage.mean().item()
+        # Classes that do not occur in the labels have no coverage to average.
+        cvg = class_coverage[valid_classes].mean().item()
     else:
         cvg = covered.float().mean().item()
     return cvg
